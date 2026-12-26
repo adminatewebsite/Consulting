@@ -1,0 +1,403 @@
+# Pages CMS editor for the Adminate website.
+# Open https://app.pagescms.org, sign in with GitHub and pick this repository.
+# Every save here is a commit to GitHub, and Cloudflare rebuilds the site in about a minute.
+
+media:
+  input: src/assets/uploads
+  output: /assets/uploads
+  categories: [image]
+  rename: safe
+  maxsize: 2MB
+
+content:
+  # ───────────────────────── Case studies, stories and blogs ─────────────────────────
+  - name: insights
+    label: Insights
+    type: group
+    items:
+      - name: pursuits
+        label: Key pursuits
+        type: collection
+        path: src/content/pursuits
+        filename: "{primary}.md"
+        exclude: [pursuits.11tydata.js]
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - name: slug
+            label: Web address
+            type: string
+            required: true
+            description: "The end of the page link, e.g. `retail-digital-twin`. Lowercase letters, numbers and hyphens only. Don't change it after the page is live."
+            pattern:
+              regex: "^[a-z0-9-]+$"
+              message: Use lowercase letters, numbers and hyphens only
+          - { name: published, label: Show on the website, type: boolean, default: true }
+          - { name: order, label: Position in the list, type: number, default: 10, description: "1 shows first." }
+          - { name: industry, label: Industry line, type: string, description: "Small orange line above the title, e.g. Beverages, retail execution" }
+          - { name: summary, label: Tile summary, type: string, description: "One short line under the title on the tile." }
+          - { name: metric, label: Headline number, type: string, description: "e.g. ~4% or 3 → 6. Leave empty to hide." }
+          - { name: metric_caption, label: What the number means, type: string }
+          - { name: thumbnail, label: Thumbnail image, type: image, description: "Wide image, about 16:10 (e.g. 1600 × 1000)." }
+          - { name: thumbnail_alt, label: Thumbnail description, type: string, description: "One sentence describing the image, for screen readers and Google." }
+          - { name: client, label: Client, type: string, description: "Anonymised, e.g. A large US beverage bottler" }
+          - { name: challenge, label: Challenge, type: text }
+          - { name: role, label: Our role, type: text }
+          - { name: solution_intro, label: Solution intro, type: text, description: "Optional sentence before the solution points." }
+          - { name: solution, label: Solution points, type: string, list: true }
+          - { name: outcome, label: Outcome, type: text }
+          - { name: description, label: Google description, type: text, description: "About 150 characters, shown in search results." }
+          - { name: body, label: Extra detail, type: rich-text, description: "Optional. Shown under the solution points." }
+
+      - name: stories
+        label: Client stories
+        type: collection
+        path: src/content/stories
+        filename: "{primary}.md"
+        exclude: [stories.11tydata.js]
+        fields:
+          - { name: title, label: Headline, type: string, required: true }
+          - { name: published, label: Show on the website, type: boolean, default: true }
+          - { name: order, label: Position in the list, type: number, default: 10 }
+          - { name: firm_type, label: Type of firm, type: string, description: "e.g. AI and analytics services firm. Name the client only with their permission." }
+          - { name: years, label: Years, type: string, description: "e.g. 2021 to 2024" }
+          - { name: situation, label: Where they were, type: text }
+          - { name: what_we_did, label: What we did, type: text }
+          - { name: what_changed, label: What changed, type: text }
+          - { name: quote, label: Client quote, type: text, description: "Optional. Only with their permission." }
+          - { name: quote_by, label: Quote by, type: string, description: "Name, role, type of firm" }
+          - { name: logo, label: Client logo, type: image, description: "Optional. Only with their permission." }
+          - { name: body, label: More detail, type: rich-text, description: "Optional." }
+
+      - name: blog
+        label: Blogs
+        type: collection
+        path: src/content/blog
+        filename: "{primary}.md"
+        exclude: [blog.11tydata.js]
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - name: slug
+            label: Web address
+            type: string
+            required: true
+            description: "The end of the page link. Lowercase letters, numbers and hyphens only."
+            pattern:
+              regex: "^[a-z0-9-]+$"
+              message: Use lowercase letters, numbers and hyphens only
+          - { name: published, label: Show on the website, type: boolean, default: true }
+          - { name: coming_soon, label: Coming soon, type: boolean, default: false, description: "On: listed with a Coming soon tag and no page. Off: the full post goes live." }
+          - { name: order, label: Position while coming soon, type: number, default: 10 }
+          - { name: topic, label: Topic, type: string }
+          - { name: summary, label: Summary, type: string }
+          - { name: published_on, label: Publish date, type: date, options: { format: yyyy-MM-dd } }
+          - { name: description, label: Google description, type: text, description: "About 150 characters, shown in search results." }
+          - { name: body, label: Post, type: rich-text }
+
+  # ───────────────────────── Page text ─────────────────────────
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: home
+        label: Home page
+        type: file
+        path: src/_data/home.json
+        fields:
+          - name: hero
+            label: Opening section
+            type: object
+            fields:
+              - { name: title, label: Headline, type: string }
+              - { name: lead, label: Opening line, type: text }
+          - { name: stages_heading, label: Stage tracker heading, type: string }
+          - name: stages
+            label: Stage tracker
+            type: object
+            list: { min: 1, max: 8, collapsible: { collapsed: true, summary: "{index}. {fields.name}" } }
+            fields:
+              - { name: name, label: Tab name, type: string }
+              - { name: head, label: Heading, type: string }
+              - { name: body, label: Text, type: text }
+              - { name: service, label: Service link label, type: string }
+              - { name: card, label: Card title, type: string }
+              - { name: chip, label: Card tag, type: string }
+              - name: rows
+                label: Card rows
+                type: object
+                list: { max: 6, collapsible: { collapsed: true, summary: "{fields.label}" } }
+                fields:
+                  - { name: label, label: Label, type: string }
+                  - { name: value, label: Value, type: string }
+                  - { name: bar, label: Bar length (0 to 100), type: number, description: "0 shows a tick instead of a bar." }
+          - name: numbers
+            label: Number cards
+            type: object
+            list: { min: 1, max: 4, collapsible: { collapsed: true, summary: "{fields.value}{fields.suffix} {fields.label}" } }
+            fields:
+              - { name: value, label: Number, type: number }
+              - { name: suffix, label: After the number, type: string, description: "e.g. +" }
+              - { name: label, label: Label, type: string }
+              - { name: detail, label: Small line, type: string }
+          - name: problem
+            label: Problem section
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: lead, label: First paragraph, type: text }
+              - { name: body, label: Second paragraph, type: text }
+          - name: bridge
+            label: Problem boxes
+            type: object
+            list: { min: 3, max: 3, collapsible: { collapsed: true, summary: "{fields.label}" } }
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: text, label: Text, type: string }
+          - { name: audiences_title, label: Audiences heading, type: string }
+          - name: audiences
+            label: Audiences
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: string }
+          - { name: services_title, label: Services heading, type: string }
+          - name: why
+            label: Why teams bring us in
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: intro, label: Intro, type: text }
+              - name: cards
+                label: Cards
+                type: object
+                list: { min: 3, max: 3, collapsible: { collapsed: true, summary: "{fields.title}" } }
+                fields:
+                  - { name: title, label: Title, type: string }
+                  - { name: text, label: Text, type: text }
+                  - { name: tags, label: Tags, type: string, list: true }
+          - name: accelerators
+            label: Accelerators
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: intro, label: Intro, type: text }
+              - name: items
+                label: Accelerators
+                type: object
+                list: { min: 3, max: 3, collapsible: { collapsed: true, summary: "{fields.title}" } }
+                fields:
+                  - { name: title, label: Title, type: string }
+                  - { name: text, label: Text, type: text }
+          - name: engagement
+            label: Ways to work together
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string }
+              - name: models
+                label: Models
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+                fields:
+                  - { name: title, label: Title, type: string }
+                  - { name: text, label: Text, type: text }
+              - { name: note, label: Small note, type: string }
+          - name: founder
+            label: Founder section
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: link_label, label: Link label, type: string }
+          - name: cta
+            label: Orange call-to-action band
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+
+      - name: services_page
+        label: Services page
+        type: file
+        path: src/_data/services.json
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: intro, label: Intro, type: text }
+          - name: items
+            label: Services
+            type: object
+            list: { min: 1, collapsible: { collapsed: true, summary: "{fields.name}" } }
+            fields:
+              - { name: id, label: Link id, type: string, readonly: true, description: "Used in menu links. Keep as is." }
+              - { name: name, label: Name, type: string }
+              - { name: menu, label: Menu description, type: string }
+              - { name: short, label: Summary, type: text }
+              - { name: get, label: What you get, type: string, list: true }
+              - { name: for, label: Who it's for, type: text }
+              - { name: format, label: Format, type: text }
+          - { name: steps_title, label: Steps heading, type: string }
+          - name: steps
+            label: Steps
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{index}. {fields.title}" } }
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: models_title, label: Models heading, type: string }
+          - name: models
+            label: Engagement models
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: models_note, label: Models note, type: string }
+          - { name: faq_title, label: FAQ heading, type: string }
+          - name: faq
+            label: Questions and answers
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.q}" } }
+            fields:
+              - { name: q, label: Question, type: string }
+              - { name: a, label: Answer, type: text }
+
+      - name: about_page
+        label: About page
+        type: file
+        path: src/_data/about.json
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: lead, label: Intro, type: text }
+          - { name: statement, label: Big statement, type: text }
+          - name: founder
+            label: Founder
+            type: object
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: role, label: Role, type: string }
+              - { name: photo, label: Photo, type: image, description: "Square or portrait photo, at least 800 px wide. Empty shows your initials." }
+              - { name: initials, label: Initials, type: string }
+              - { name: bio, label: Bio paragraphs, type: text, list: true }
+              - { name: depth_title, label: Expertise heading, type: string }
+              - { name: depth, label: Expertise tags, type: string, list: true }
+          - name: network
+            label: Network
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: principles_title, label: Principles heading, type: string }
+          - name: principles
+            label: Principles
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+
+      - name: logos
+        label: Client logos
+        type: file
+        path: src/_data/logos.json
+        fields:
+          - { name: show, label: Show the logo strip, type: boolean }
+          - { name: heading, label: Heading, type: string }
+          - name: items
+            label: Logos
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.name}" } }
+            fields:
+              - { name: name, label: Company name, type: string, description: "Used as the image description." }
+              - { name: image, label: Logo, type: image, description: "PNG or SVG with a transparent background, about 80 px tall. Empty shows a placeholder shape." }
+
+  # ───────────────────────── Settings ─────────────────────────
+  - name: settings
+    label: Settings
+    type: group
+    items:
+      - name: site
+        label: Contact and links
+        type: file
+        path: src/_data/site.json
+        fields:
+          - { name: name, label: Business name, type: string }
+          - { name: url, label: Website address, type: string, readonly: true }
+          - { name: tagline, label: Tagline, type: string }
+          - { name: email, label: Contact email, type: string }
+          - { name: location, label: Location, type: string }
+          - { name: reply_time, label: Reply time, type: string, description: "Completes the sentence \"We'll reply …\"" }
+          - { name: working_hours, label: Working hours, type: string }
+          - { name: booking_url, label: Booking page link, type: string, description: "Your Google Calendar booking page. When set, every Book a discovery call button opens it. Empty sends people to the contact page." }
+          - { name: form_endpoint, label: Contact form endpoint, type: string, description: "From Formspree or a similar service. Empty opens the visitor's email app instead." }
+          - { name: linkedin_company, label: Company LinkedIn, type: string }
+          - { name: linkedin_founder, label: Your LinkedIn, type: string }
+          - { name: google_site_verification, label: Google Search Console code, type: string, description: "Only the code from the HTML tag option." }
+          - { name: og_image, label: Link preview image, type: image, description: "1200 × 630, shown when the site is shared." }
+
+      - name: seo
+        label: Google titles and descriptions
+        type: file
+        path: src/_data/seo.json
+        fields:
+          - name: home
+            label: Home
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, description: "Under 60 characters." }
+              - { name: description, label: Description, type: text, description: "Around 150 characters." }
+              - { name: keywords, label: Keywords, type: string }
+          - name: services
+            label: Services
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, description: "Under 60 characters." }
+              - { name: description, label: Description, type: text, description: "Around 150 characters." }
+              - { name: keywords, label: Keywords, type: string }
+          - name: about
+            label: About
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, description: "Under 60 characters." }
+              - { name: description, label: Description, type: text, description: "Around 150 characters." }
+              - { name: keywords, label: Keywords, type: string }
+          - name: pursuits
+            label: Key pursuits
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, description: "Under 60 characters." }
+              - { name: description, label: Description, type: text, description: "Around 150 characters." }
+              - { name: keywords, label: Keywords, type: string }
+          - name: stories
+            label: Client stories
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, description: "Under 60 characters." }
+              - { name: description, label: Description, type: text, description: "Around 150 characters." }
+              - { name: keywords, label: Keywords, type: string }
+          - name: blogs
+            label: Blogs
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, description: "Under 60 characters." }
+              - { name: description, label: Description, type: text, description: "Around 150 characters." }
+              - { name: keywords, label: Keywords, type: string }
+          - name: contact
+            label: Contact
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, description: "Under 60 characters." }
+              - { name: description, label: Description, type: text, description: "Around 150 characters." }
+              - { name: keywords, label: Keywords, type: string }
+          - name: privacy
+            label: Privacy policy
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, description: "Under 60 characters." }
+              - { name: description, label: Description, type: text, description: "Around 150 characters." }
+              - { name: keywords, label: Keywords, type: string }
+          - name: notfound
+            label: Page not found
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, description: "Under 60 characters." }
+              - { name: description, label: Description, type: text, description: "Around 150 characters." }
+              - { name: keywords, label: Keywords, type: string }
