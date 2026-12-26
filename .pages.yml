@@ -320,7 +320,7 @@ content:
         path: src/_data/site.json
         fields:
           - { name: name, label: Business name, type: string }
-          - { name: url, label: Website address, type: string, readonly: true }
+          - { name: url, label: Website address, type: string }
           - { name: tagline, label: Tagline, type: string }
           - { name: email, label: Contact email, type: string }
           - { name: location, label: Location, type: string }
