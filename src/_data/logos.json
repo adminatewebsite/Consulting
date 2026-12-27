@@ -2,13 +2,29 @@
   "show": true,
   "heading": "IT services and SaaS firms we've partnered with",
   "items": [
-    { "name": "Client A", "image": "" },
-    { "name": "Client B", "image": "" },
-    { "name": "Client C", "image": "" },
-    { "name": "Client D", "image": "" },
-    { "name": "Client E", "image": "" },
-    { "name": "Client F", "image": "" },
-    { "name": "Client G", "image": "" },
-    { "name": "Client H", "image": "" }
+    {
+      "name": "Browntape",
+      "image": "/assets/uploads/browntape-340x80.png"
+    },
+    {
+      "name": "Covana",
+      "image": "/assets/uploads/covana-340x80.png"
+    },
+    {
+      "name": "Fieldassist",
+      "image": "/assets/uploads/fieldassist-340x80.png"
+    },
+    {
+      "name": "Finsmart",
+      "image": "/assets/uploads/finsmart-340x80.png"
+    },
+    {
+      "name": "Transorg",
+      "image": "/assets/uploads/transorg-analytics-340x80.png"
+    },
+    {
+      "name": "Unmand",
+      "image": "/assets/uploads/unmand-340x80.png"
+    }
   ]
 }
