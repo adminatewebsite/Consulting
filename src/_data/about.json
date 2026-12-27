@@ -5,14 +5,23 @@
   "founder": {
     "name": "Abhas Gupta",
     "role": "Founder & Principal Consultant",
-    "photo": "",
+    "photo": "/assets/uploads/abhas-pic.png",
     "initials": "AG",
     "bio": [
-      "Abhas has spent 7+ years in solutions consulting, bid management and client engagement across AI, analytics and digital transformation, working with global IT services and analytics firms. He has supported 100+ enterprise pursuits ($1M–15M TCV) and worked with C-suite and business leaders at 50+ tier-1 enterprises across CPG, retail, QSR, manufacturing and automotive.",
-      "He takes pursuits from discovery workshops through architecture, estimates and orals to account expansion. He has presented at Microsoft Ignite Middle East and holds a B.E. in Mechanical Engineering."
+      "Abhas is a Business & Technology Solutions Consultant who bridges business strategy, digital transformation, and technology. He specialises in translating complex business challenges into practical, scalable solutions by combining functional expertise, techno-functional solution design, and client engagement. With experience across consumer ecosystem (CPG, FMCG, Durables, Retail, QSR, E-commerce, Automotive and Ecommerce), he works across the solution lifecycle—from strategic discovery and solution design to execution, customer success, and business growth.",
+      "His approach: Turning business challenges into technology-led solutions and lasting business value.\n\nThe 4D Approach\n\n1. Discover – Understand business challenges, uncover opportunities, and identify what truly matters.\n2. Design – Translate business needs into practical strategies, technology solutions, and actionable roadmaps.\n3. Deliver – Enable seamless execution through stakeholder alignment, solution governance, and outcome-focused implementation.\n4. Drive – Strengthen customer success, nurture long-term relationships, drive renewals, and unlock account expansion opportunities."
     ],
     "depth_title": "Where his work goes deepest",
-    "depth": ["Revenue growth management", "Trade promotion optimisation", "Demand and supply planning", "Route-to-market", "Omnichannel retail execution"]
+    "depth": [
+      "Revenue growth management",
+      "Pricing and Promotion Analytics",
+      "Demand and supply planning",
+      "Route-to-market",
+      "Omnichannel retail execution",
+      "Shopper Analytics and Consumer Insights",
+      "Salesforce Transformation",
+      "eB2B, D2C and Digital Analytics"
+    ]
   },
   "network": {
     "title": "Our network",
@@ -20,9 +29,21 @@
   },
   "principles_title": "The way we work",
   "principles": [
-    { "title": "Confidential by default", "text": "We sign an NDA before any documents are shared." },
-    { "title": "One side per RFP", "text": "We never support two competing bidders on the same opportunity." },
-    { "title": "Your brand, your IP", "text": "We work under your name, and everything we build for you is yours." },
-    { "title": "Honest bid/no-bid", "text": "If a pursuit isn't winnable, we say so before you spend on it." }
+    {
+      "title": "Confidential by default",
+      "text": "We sign an NDA before any documents are shared."
+    },
+    {
+      "title": "One side per RFP",
+      "text": "We never support two competing bidders on the same opportunity."
+    },
+    {
+      "title": "Your brand, your IP",
+      "text": "We work under your name, and everything we build for you is yours."
+    },
+    {
+      "title": "Honest bid/no-bid",
+      "text": "If a pursuit isn't winnable, we say so before you spend on it."
+    }
   ]
 }
