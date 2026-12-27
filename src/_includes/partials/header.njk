@@ -1,7 +1,7 @@
 {%- set chevron -%}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>{%- endset -%}
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="/">{% set markBg = "#0A2342" %}{% include "partials/logo-mark.njk" %}<span>{{ site.name }}</span></a>
+    <a class="brand" href="/"><img src="/assets/logo.png?v={{ builtOn }}" alt="{{ site.name }}" style="display:block;height:44px;width:auto;max-width:60vw"></a>
     <nav class="nav-desktop" aria-label="Main">
       <div class="has-sub">
         <button class="nav-link{{ ' is-active' if nav == 'services' }}" type="button" aria-expanded="false" aria-controls="menu-services" data-dropdown>Services {{ chevron | safe }}</button>
