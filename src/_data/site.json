@@ -1,10 +1,12 @@
 {
   "name": "Adminate",
-  "url": "https://.consulting.abhasgupta-ubs.workers.dev",
+  "url": "https://consulting.abhasgupta-ubs.workers.dev",
   "tagline": "Solutions consulting, bid management and account growth for IT services and SaaS firms.",
   "email": "hello@adminatesolutions.com",
   "location": "Gurugram, India",
   "reply_time": "within one business day",
   "working_hours": "Working with teams across time zones, with overlap hours agreed for each engagement.",
+  "linkedin_company": "https://www.linkedin.com/company/adminate/home/",
+  "linkedin_founder": "https://www.linkedin.com/in/abhas-gupta/",
   "og_image": "/assets/uploads/og-image.png"
 }
