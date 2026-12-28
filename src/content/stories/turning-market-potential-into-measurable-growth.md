@@ -48,15 +48,15 @@ approach:
       Supported project execution, strengthened client relationships, and
       enabled long-term growth through customer success, renewals, and account
       expansion.
-outcome: >-
-  - 3X Lead Pipeline Growth: Built a stronger, scalable demand-generation engine
-  through targeted prospecting, enriched databases, and performance-led
-  campaigns.
-
-
-  - 50%+ MQL-to-SQL Conversion: Improved lead quality and opportunity
-  progression through sharper ICP alignment, structured qualification, and
-  consultative discovery.
+results:
+  - >-
+    3X Lead Pipeline Growth: Built a stronger, scalable demand-generation engine
+    through targeted prospecting, enriched databases, and performance-led
+    campaigns.
+  - >-
+    50%+ MQL-to-SQL Conversion: Improved lead quality and opportunity
+    progression through sharper ICP alignment, structured qualification, and
+    consultative discovery.
 quote: >-
   Adminate has been a valuable growth partner, bringing strategic thinking and
   hands-on execution to our business development journey. Their ability to
