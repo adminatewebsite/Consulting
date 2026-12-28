@@ -29,7 +29,7 @@
           <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
           <li>{{ site.location }}</li>
           {%- if site.linkedin_company %}
-          <li><a href="{{ site.linkedin_company }}" rel="noopener" target="_blank">LinkedIn</a></li>
+          <li><a href="{{ site.linkedin_company }}" rel="noopener" target="_blank" style="display: inline-flex; align-items: center; gap: 10px"><img src="/assets/uploads/linkedin.png" alt="" width="20" height="20" style="display: block; width: 20px; height: 20px; object-fit: contain">Follow us on LinkedIn</a></li>
           {%- endif %}
           <li><a class="accent" href="{{ links.cta }}"{{ ' target="_blank" rel="noopener"' | safe if links.ctaExternal }}>Book a discovery call</a></li>
         </ul>
