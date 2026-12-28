@@ -30,7 +30,6 @@
   <div class="scard-body">
     <{{ level }} class="scard-title">{{ s.data.title }}</{{ level }}>
     {%- if s.data.subtitle %}<p class="scard-sub">{{ s.data.subtitle }}</p>{% endif %}
-    {%- if m and m.value is defined and m.value !== "" %}<p class="scard-metric"><strong>{{ m.prefix }}{{ m.value }}{{ m.suffix }}</strong> {{ m.label }}</p>{% endif %}
   </div>
 </a>
 {% endmacro %}
