@@ -1,0 +1,164 @@
+---
+layout: layouts/base.njk
+nav: insights
+ogType: article
+---
+{%- from "partials/macros.njk" import ctaBand, storyCard -%}
+{%- set base = siteUrl or site.url -%}
+{#- Older stories used different field names; these fall back to them. -#}
+{%- set clientName = client or firm_type -%}
+{%- set when = timeline or years -%}
+{%- set challengeText = challenge or situation -%}
+{%- set outcomeText = outcome or what_changed -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "{{ base }}{{ page.url }}#article",
+      "headline": {{ title | dump | safe }},
+      "description": {{ (description or subtitle or outcomeText) | dump | safe }},
+      "url": "{{ base }}{{ page.url }}",
+      "image": "{{ (ogImage or site.og_image) | absUrl(base) }}",
+      "author": { "@id": "{{ base }}/about/#founder" },
+      "publisher": { "@id": "{{ base }}/#org" },
+      "about": {{ (category or "") | dump | safe }},
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ base }}/" },
+        { "@type": "ListItem", "position": 2, "name": "Client stories", "item": "{{ base }}/insights/client-stories/" },
+        { "@type": "ListItem", "position": 3, "name": {{ title | dump | safe }}, "item": "{{ base }}{{ page.url }}" }
+      ]
+    }
+  ]
+}
+</script>
+
+<section class="navy shero">
+  <div class="wrap">
+    <a class="back" href="/insights/client-stories/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All client stories</a>
+    <div class="shero-row{{ ' has-art' if thumbnail }}">
+      <div class="shero-text">
+        {%- if category %}<p class="shero-cat">{{ category }}</p>{% endif %}
+        <h1>{{ title }}</h1>
+        {%- if subtitle %}<p class="shero-sub">{{ subtitle }}</p>{% endif %}
+        {%- if logo %}<img class="shero-logo" src="{{ logo }}" alt="{{ clientName }}" height="40">{% endif %}
+      </div>
+      {%- if thumbnail %}
+      <div class="case-art shero-art"><img src="{{ thumbnail }}" alt="{{ thumbnail_alt }}" width="480" height="300"></div>
+      {%- endif %}
+    </div>
+
+    {%- if impact and impact.length %}
+    <ul class="impact" data-impact aria-label="Impact">
+      {%- for m in impact %}
+      {%- set num = m.value if (m.value is defined and m.value !== null and m.value !== "") else null %}
+      {%- set decimals = ((num | string).split(".")[1] | length) if num !== null and "." in (num | string) else 0 %}
+      <li class="impact-item">
+        <p class="impact-num">
+          {%- if num !== null -%}
+          {{ m.prefix }}<span data-to="{{ num }}" data-decimals="{{ decimals }}">{{ num }}</span>{{ m.suffix }}
+          {%- else -%}{{ m.prefix }}{{ m.suffix }}{%- endif -%}
+        </p>
+        <p class="impact-label">{{ m.label }}</p>
+        {%- if m.from is defined and m.from !== null and m.from !== "" and num !== null %}
+        {%- set top = m.from if m.from > num else num %}
+        {%- if m.suffix == "%" and top < 100 %}{% set top = 100 %}{% endif %}
+        <div class="impact-bars" aria-hidden="true">
+          <div class="bar-row"><span>Before</span><div class="bar"><i style="--w: {{ (m.from / top * 100) | round(1) }}%"></i></div><b>{{ m.prefix }}{{ m.from }}{{ m.suffix }}</b></div>
+          <div class="bar-row is-after"><span>After</span><div class="bar"><i style="--w: {{ (num / top * 100) | round(1) }}%"></i></div><b>{{ m.prefix }}{{ num }}{{ m.suffix }}</b></div>
+        </div>
+        <p class="sr-only">Up from {{ m.prefix }}{{ m.from }}{{ m.suffix }}.</p>
+        {%- endif %}
+        {%- if m.detail %}<p class="impact-detail">{{ m.detail }}</p>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</section>
+
+<section>
+  <div class="wrap sbody">
+    <div class="smain">
+      {%- if challengeText %}
+      <div class="sblock">
+        <h2>The challenge</h2>
+        <p>{{ challengeText }}</p>
+      </div>
+      {%- endif %}
+
+      {%- if approach and approach.length %}
+      <div class="sblock">
+        <h2>What we did</h2>
+        <ol class="ssteps">
+          {%- for a in approach %}
+          <li><h3>{{ a.title }}</h3>{% if a.text %}<p>{{ a.text }}</p>{% endif %}</li>
+          {%- endfor %}
+        </ol>
+      </div>
+      {%- elif what_we_did %}
+      <div class="sblock">
+        <h2>What we did</h2>
+        <p>{{ what_we_did }}</p>
+      </div>
+      {%- endif %}
+
+      {%- if outcomeText or (results and results.length) %}
+      <div class="sblock sresult">
+        <h2>The result</h2>
+        {%- if outcomeText %}<p>{{ outcomeText }}</p>{% endif %}
+        {%- if results and results.length %}<ul class="ticks">{% for r in results %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      {%- endif %}
+
+      {%- if quote %}
+      <figure class="squote">
+        <blockquote><p>{{ quote }}</p></blockquote>
+        {%- if quote_by %}<figcaption>{{ quote_by }}</figcaption>{% endif %}
+      </figure>
+      {%- endif %}
+
+      {%- if content | trim %}<div class="prose sblock">{{ content | safe }}</div>{% endif %}
+    </div>
+
+    <aside class="saside" aria-label="At a glance">
+      <div class="sglance">
+        <h2>At a glance</h2>
+        <dl>
+          {%- if clientName %}<div><dt>Client</dt><dd>{{ clientName }}</dd></div>{% endif %}
+          {%- if end_customer %}<div><dt>Their customer</dt><dd>{{ end_customer }}</dd></div>{% endif %}
+          {%- if region %}<div><dt>Region</dt><dd>{{ region }}</dd></div>{% endif %}
+          {%- if when %}<div><dt>Timeline</dt><dd>{{ when }}</dd></div>{% endif %}
+          {%- if deal_size %}<div><dt>Deal size</dt><dd>{{ deal_size }}</dd></div>{% endif %}
+        </dl>
+        {%- if services_used and services_used.length %}
+        <p class="sglance-sub">Services</p>
+        <ul class="chips">{% for sv in services_used %}<li>{{ sv }}</li>{% endfor %}</ul>
+        {%- endif %}
+      </div>
+      <div class="scta">
+        <p>Have a pursuit like this coming up?</p>
+        <a class="btn btn-navy btn-sm" href="{{ links.cta }}"{{ ' target="_blank" rel="noopener"' | safe if links.ctaExternal }}>Book a discovery call</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{%- set others = collections.stories | without(page.url) %}
+{%- if others.length %}
+<section class="soft" aria-labelledby="more-stories">
+  <div class="wrap section-md">
+    <h2 id="more-stories" class="t-h2-sm" style="margin-bottom: 32px">More client stories</h2>
+    <div class="sgrid">
+      {%- for s in others | take(3) %}{{ storyCard(s, "h3", true) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{{ ctaBand("Want results like these?", home.cta.text, links) }}
