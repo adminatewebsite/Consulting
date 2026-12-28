@@ -234,3 +234,83 @@
     if (again) again.addEventListener("click", function () { form.reset(); form.hidden = false; done.hidden = true; });
   }
 })();
+// Client stories: category filter (choose one or more) and impact numbers that count up.
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Filter on the stories page. Choices are kept in the address (?category=a,b) so a filtered view can be shared.
+  var filter = document.querySelector("[data-story-filter]");
+  if (filter) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll("[data-story-card]"));
+    var allBtn = filter.querySelector("[data-cat-all]");
+    var catBtns = Array.prototype.slice.call(filter.querySelectorAll("[data-cat]"));
+    var status = filter.querySelector("[data-story-count]");
+    var keys = catBtns.map(function (b) { return b.getAttribute("data-cat"); });
+    var chosen = [];
+    try {
+      var fromUrl = new URLSearchParams(window.location.search).get("category");
+      if (fromUrl) chosen = fromUrl.split(",").filter(function (k) { return keys.indexOf(k) !== -1; });
+    } catch (e) { chosen = []; }
+
+    var apply = function () {
+      if (chosen.length === keys.length) chosen = [];
+      allBtn.setAttribute("aria-pressed", String(chosen.length === 0));
+      catBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(chosen.indexOf(b.getAttribute("data-cat")) !== -1)); });
+      var shown = 0;
+      cards.forEach(function (c) {
+        var on = chosen.length === 0 || chosen.indexOf(c.getAttribute("data-cat")) !== -1;
+        c.hidden = !on;
+        if (on) shown += 1;
+      });
+      status.textContent = chosen.length === 0
+        ? "Showing all " + cards.length + " stories"
+        : "Showing " + shown + " of " + cards.length + (cards.length === 1 ? " story" : " stories");
+      try {
+        var url = new URL(window.location.href);
+        if (chosen.length) url.searchParams.set("category", chosen.join(",")); else url.searchParams.delete("category");
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      } catch (e) { /* the filter still works without updating the address */ }
+    };
+
+    allBtn.addEventListener("click", function () { chosen = []; apply(); });
+    catBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-cat");
+        var i = chosen.indexOf(k);
+        if (i === -1) chosen.push(k); else chosen.splice(i, 1);
+        apply();
+      });
+    });
+    filter.hidden = false;
+    apply();
+  }
+
+  // Impact numbers on a story page: each one counts up, and its before/after bars grow, as it scrolls into view.
+  var items = Array.prototype.slice.call(document.querySelectorAll("[data-impact] .impact-item"));
+  if (items.length && !reduce.matches && "IntersectionObserver" in window && window.requestAnimationFrame) {
+    var show = function (n, v) { n.textContent = v.toFixed(Number(n.getAttribute("data-decimals")) || 0); };
+    var run = function (item) {
+      var nums = Array.prototype.slice.call(item.querySelectorAll("[data-to]"));
+      item.classList.remove("is-waiting");
+      var t0 = performance.now();
+      var step = function (now) {
+        var p = Math.min(1, Math.max(0, (now - t0) / 1600));
+        var eased = 1 - Math.pow(1 - p, 3);
+        nums.forEach(function (n) { show(n, Number(n.getAttribute("data-to")) * eased); });
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { io.unobserve(e.target); run(e.target); }
+      });
+    }, { threshold: 0.6 });
+    items.forEach(function (item) {
+      Array.prototype.slice.call(item.querySelectorAll("[data-to]")).forEach(function (n) { show(n, 0); });
+      item.classList.add("is-waiting");
+      io.observe(item);
+    });
+  }
+})();
