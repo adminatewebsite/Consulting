@@ -4,24 +4,45 @@ permalink: /insights/client-stories/
 seoKey: stories
 nav: insights
 ---
-{%- from "partials/macros.njk" import ctaBand -%}
+{%- from "partials/macros.njk" import ctaBand, storyCard -%}
+{%- set base = siteUrl or site.url -%}
+{%- set stories = collections.stories -%}
+{#- One filter button per category, in the order the categories first appear, with a count. -#}
+{%- set keys = [] -%}{%- set cats = [] -%}
+{%- for s in stories -%}
+  {%- set key = s.data.category | slugify -%}
+  {%- if s.data.category and not (key in keys) -%}
+    {%- set count = 0 -%}
+    {%- for t in stories -%}{%- if (t.data.category | slugify) == key -%}{%- set count = count + 1 -%}{%- endif -%}{%- endfor -%}
+    {%- set _ = keys.push(key) -%}
+    {%- set _ = cats.push({ key: key, name: s.data.category, count: count }) -%}
+  {%- endif -%}
+{%- endfor -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "CollectionPage",
-      "@id": "{{ site.url }}/insights/client-stories/",
-      "url": "{{ site.url }}/insights/client-stories/",
+      "@id": "{{ base }}/insights/client-stories/",
+      "url": "{{ base }}/insights/client-stories/",
       "name": {{ seo.stories.title | dump | safe }},
       "description": {{ seo.stories.description | dump | safe }},
-      "isPartOf": { "@id": "{{ site.url }}/#website" }
+      "isPartOf": { "@id": "{{ base }}/#website" },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {%- for s in stories %}
+          { "@type": "ListItem", "position": {{ loop.index }}, "url": "{{ base }}{{ s.url }}", "name": {{ s.data.title | dump | safe }} }{{ "," if not loop.last }}
+          {%- endfor %}
+        ]
+      }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
-        { "@type": "ListItem", "position": 2, "name": "Client stories", "item": "{{ site.url }}/insights/client-stories/" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ base }}/" },
+        { "@type": "ListItem", "position": 2, "name": "Client stories", "item": "{{ base }}/insights/client-stories/" }
       ]
     }
   ]
@@ -31,37 +52,28 @@ nav: insights
 <section class="navy">
   <div class="wrap page-head">
     <h1 class="t-h1">Client stories</h1>
-    <p class="t-lead">Our founder's journey with IT services and SaaS firms: where each team was when we met, what we did together and what changed.</p>
+    <p class="t-lead">Where each team was when we met, what we did together and what changed. Clients and their customers are anonymised unless they've agreed to be named.</p>
   </div>
 </section>
 
 <section>
-  <div class="wrap" style="padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(64px, 8vw, 104px)">
-    {%- if collections.stories.length %}
-    {%- for s in collections.stories %}
-    <article class="story" aria-labelledby="story-{{ loop.index }}">
-      <div>
-        <p class="kicker">{{ s.data.firm_type }}</p>
-        <h2 id="story-{{ loop.index }}">{{ s.data.title }}</h2>
-        {%- if s.data.years %}<p class="muted" style="font-size: 15px">{{ s.data.years }}</p>{% endif %}
-        {%- if s.data.logo %}<img class="story-logo" src="{{ s.data.logo }}" alt="" height="40" loading="lazy">{% endif %}
+  <div class="wrap" style="padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(64px, 8vw, 104px)">
+    {%- if stories.length %}
+    {%- if cats.length > 1 %}
+    <div class="sfilter" data-story-filter hidden>
+      <p class="sfilter-label" id="sfilter-label">Show stories from</p>
+      <div class="sfilter-chips" role="group" aria-labelledby="sfilter-label">
+        <button type="button" class="schip" data-cat-all aria-pressed="true">All <span>{{ stories.length }}</span></button>
+        {%- for c in cats %}
+        <button type="button" class="schip" data-cat="{{ c.key }}" aria-pressed="false">{{ c.name }} <span>{{ c.count }}</span></button>
+        {%- endfor %}
       </div>
-      <div>
-        <dl class="story-cols">
-          <div><dt>Where they were</dt><dd>{{ s.data.situation }}</dd></div>
-          <div><dt>What we did</dt><dd>{{ s.data.what_we_did }}</dd></div>
-          <div><dt>What changed</dt><dd>{{ s.data.what_changed }}</dd></div>
-        </dl>
-        {%- if s.data.quote %}
-        <blockquote>
-          <p>“{{ s.data.quote }}”</p>
-          {%- if s.data.quote_by %}<footer>{{ s.data.quote_by }}</footer>{% endif %}
-        </blockquote>
-        {%- endif %}
-        {%- if s.content | trim %}<div class="prose" style="margin-top: 24px">{{ s.content | safe }}</div>{% endif %}
-      </div>
-    </article>
-    {%- endfor %}
+      <p class="sfilter-count" data-story-count aria-live="polite">Showing all {{ stories.length }} stories</p>
+    </div>
+    {%- endif %}
+    <div class="sgrid">
+      {%- for s in stories %}{{ storyCard(s, "h2", loop.index > 3) }}{% endfor %}
+    </div>
     {%- else %}
     <div class="empty">
       <h2>Stories are on the way</h2>
@@ -71,4 +83,4 @@ nav: insights
   </div>
 </section>
 
-{{ ctaBand("Want a story like these?", home.cta.text, links) }}
+{{ ctaBand("Want results like these?" if stories.length else "Have a pursuit coming up?", home.cta.text, links) }}
