@@ -19,3 +19,18 @@
   </div>
 </a>
 {% endmacro %}
+{#- A client story thumbnail. "level" is the heading tag: h2 on the stories page, h3 under "More client stories". -#}
+{% macro storyCard(s, level = "h2", lazy = false) %}
+{%- set m = s.data.impact[0] if s.data.impact else null -%}
+<a class="scard" href="{{ s.url }}" data-story-card data-cat="{{ s.data.category | slugify }}">
+  <div class="thumb scard-thumb{{ ' thumb-empty' if not s.data.thumbnail }}">
+    {%- if s.data.thumbnail %}<img src="{{ s.data.thumbnail }}" alt="" width="480" height="300"{{ ' loading="lazy"' | safe if lazy }}>{% else %}<span aria-hidden="true">{{ s.data.title | first }}</span>{% endif %}
+    {%- if s.data.category %}<span class="scard-cat">{{ s.data.category }}</span>{% endif %}
+  </div>
+  <div class="scard-body">
+    <{{ level }} class="scard-title">{{ s.data.title }}</{{ level }}>
+    {%- if s.data.subtitle %}<p class="scard-sub">{{ s.data.subtitle }}</p>{% endif %}
+    {%- if m and m.value is defined and m.value !== "" %}<p class="scard-metric"><strong>{{ m.prefix }}{{ m.value }}{{ m.suffix }}</strong> {{ m.label }}</p>{% endif %}
+  </div>
+</a>
+{% endmacro %}
