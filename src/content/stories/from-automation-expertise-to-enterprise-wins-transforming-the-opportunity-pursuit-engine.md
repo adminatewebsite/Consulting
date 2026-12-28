@@ -6,7 +6,7 @@ order: 2
 category: Bid Management
 subtitle: >-
   Improved win rate by 30% by strengthening bid management and streamlining
-  presales
+  presales.
 thumbnail: /assets/uploads/australian-automation-growth-infographic.png
 thumbnail_alt: From Automation Expertise to Enterprise Wins
 impact:
