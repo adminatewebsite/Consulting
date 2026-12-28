@@ -1,14 +1,12 @@
 ---
-title: >-
-  From Automation Expertise to Enterprise Wins: Transforming the Opportunity
-  Pursuit Engine
+title: Transforming the Opportunity Pursuit Engine
 slug: bid-management-process-optimization
 published: true
 order: 2
 category: Bid Management
 subtitle: >-
   Improved win rate by 30% by strengthening bid management and streamlining
-  presales processes
+  presales
 thumbnail: /assets/uploads/australian-automation-growth-infographic.png
 thumbnail_alt: From Automation Expertise to Enterprise Wins
 impact:
