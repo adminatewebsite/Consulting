@@ -5,8 +5,8 @@ published: true
 order: 1
 category: Business Development
 subtitle: >-
-  Building a scalable growth engine through smarter ABM, GTM and qualified
-  leads.
+  3X pipeline with 50%+ SQL conversions through smarter ABM, GTM and client
+  engagement.
 thumbnail: /assets/uploads/seedling-growth-in-smart-agriculture.png
 thumbnail_alt: GTM and Business growth strategy for full-service marketing agency
 impact:
