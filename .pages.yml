@@ -55,18 +55,53 @@ content:
         filename: "{primary}.md"
         exclude: [stories.11tydata.js]
         fields:
-          - { name: title, label: Headline, type: string, required: true }
+          - { name: title, label: Title, type: string, required: true }
+          - name: slug
+            label: Web address
+            type: string
+            required: true
+            description: "The end of the page link, e.g. retail-digital-twin. Lowercase letters, numbers and hyphens only."
+            pattern:
+              regex: "^[a-z0-9-]+$"
+              message: Use lowercase letters, numbers and hyphens only
           - { name: published, label: Show on the website, type: boolean, default: true }
-          - { name: order, label: Position in the list, type: number, default: 10 }
-          - { name: firm_type, label: Type of firm, type: string, description: "e.g. AI and analytics services firm. Name the client only with their permission." }
-          - { name: years, label: Years, type: string, description: "e.g. 2021 to 2024" }
-          - { name: situation, label: Where they were, type: text }
-          - { name: what_we_did, label: What we did, type: text }
-          - { name: what_changed, label: What changed, type: text }
+          - { name: order, label: Position in the list, type: number, default: 10, description: "Lower numbers show first." }
+          - { name: category, label: Category, type: string, description: "Shown on the thumbnail and used by the filter. Spell it exactly the same for every story in that category, e.g. Beverages." }
+          - { name: subtitle, label: Subtitle, type: text, description: "One or two lines under the title." }
+          - { name: thumbnail, label: Thumbnail, type: image, description: "16:10, at least 960 × 600 px. A PNG or JPG is also used as the link preview image. Empty shows the title's first letter." }
+          - { name: thumbnail_alt, label: Thumbnail description, type: string, description: "What the image shows, for screen readers." }
+          - name: impact
+            label: Impact numbers
+            type: object
+            list: { max: 4, collapsible: { collapsed: true, summary: "{fields.prefix}{fields.value}{fields.suffix} {fields.label}" } }
+            fields:
+              - { name: value, label: Number, type: number, description: "Digits only, e.g. 4 or 80. It counts up when the page opens." }
+              - { name: prefix, label: Before the number, type: string, description: "Optional, e.g. ~ or $" }
+              - { name: suffix, label: After the number, type: string, description: "Optional, e.g. %, x, M or +" }
+              - { name: label, label: What it measures, type: string }
+              - { name: detail, label: Small line, type: string, description: "Optional, e.g. Against a control group" }
+              - { name: from, label: Before value, type: number, description: "Optional. Adds before and after bars, e.g. 67 for accuracy that rose from 67% to 80%." }
+          - { name: client, label: Client, type: string, description: "e.g. Mid-size AI and analytics services firm. Name them only with their permission." }
+          - { name: end_customer, label: Their customer, type: string, description: "Optional, masked, e.g. Large US beverage bottler." }
+          - { name: region, label: Region, type: string }
+          - { name: timeline, label: Timeline, type: string, description: "e.g. 2022 to 2024, or 16 weeks" }
+          - { name: deal_size, label: Deal size, type: string, description: "Optional, e.g. $4M TCV" }
+          - { name: services_used, label: Services, type: string, list: true }
+          - { name: challenge, label: The challenge, type: text }
+          - name: approach
+            label: What we did (steps)
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{index}. {fields.title}" } }
+            fields:
+              - { name: title, label: Step, type: string }
+              - { name: text, label: Detail, type: text }
+          - { name: outcome, label: The result, type: text }
+          - { name: results, label: Result highlights, type: string, list: true, description: "Optional bullet points under the result." }
           - { name: quote, label: Client quote, type: text, description: "Optional. Only with their permission." }
           - { name: quote_by, label: Quote by, type: string, description: "Name, role, type of firm" }
-          - { name: logo, label: Client logo, type: image, description: "Optional. Only with their permission." }
-          - { name: body, label: More detail, type: rich-text, description: "Optional." }
+          - { name: logo, label: Client logo, type: image, description: "Optional. Only with their permission. Shown in white on the dark header." }
+          - { name: description, label: Google description, type: text, description: "About 150 characters. Empty uses the subtitle." }
+          - { name: body, label: More detail, type: rich-text, description: "Optional. Shown after the result." }
 
       - name: blog
         label: Blogs
