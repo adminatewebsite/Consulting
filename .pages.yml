@@ -123,7 +123,10 @@ content:
           - { name: coming_soon, label: Coming soon, type: boolean, default: false, description: "On: listed with a Coming soon tag and no page. Off: the full post goes live." }
           - { name: order, label: Position while coming soon, type: number, default: 10 }
           - { name: topic, label: Topic, type: string }
-          - { name: summary, label: Summary, type: string }
+          - { name: summary, label: Summary, type: text, description: "One or two lines, shown under the title." }
+          - { name: cover, label: Cover image, type: image, description: "Optional. 1200 × 630 px, PNG or JPG. Shown at the top of the post, and as the picture when the link is shared." }
+          - { name: cover_alt, label: Cover image description, type: string, description: "What the image shows, for screen readers." }
+          - { name: cover_caption, label: Cover caption, type: string, description: "Optional, e.g. an image credit." }
           - { name: published_on, label: Publish date, type: date, options: { format: yyyy-MM-dd } }
           - { name: description, label: Google description, type: text, description: "About 150 characters, shown in search results." }
           - { name: body, label: Post, type: rich-text }
