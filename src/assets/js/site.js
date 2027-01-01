@@ -314,3 +314,31 @@
     });
   }
 })();
+// Blog posts: the "Copy link" button.
+(function () {
+  "use strict";
+  Array.prototype.slice.call(document.querySelectorAll("[data-copy-link]")).forEach(function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener("click", function () {
+      var url = btn.getAttribute("data-copy-link") || "";
+      if (!/^https?:\/\//i.test(url)) url = window.location.origin + window.location.pathname;
+      var done = function () {
+        btn.textContent = "Link copied";
+        setTimeout(function () { btn.textContent = label; }, 2000);
+      };
+      var fallback = function () {
+        var field = document.createElement("textarea");
+        field.value = url;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        try { document.execCommand("copy"); done(); } catch (e) { /* nothing more to try */ }
+        document.body.removeChild(field);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
+      else fallback();
+    });
+  });
+})();
