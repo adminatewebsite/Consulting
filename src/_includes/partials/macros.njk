@@ -29,6 +29,20 @@
   </div>
   <div class="scard-body">
     <{{ level }} class="scard-title">{{ s.data.title }}</{{ level }}>
+    {#- A blog post card. "featured" makes it wide, with the picture beside the text. -#}
+{% macro postCard(p, level = "h2", featured = false) %}
+<a class="bcard{{ ' is-featured' if featured }}" href="{{ p.url }}">
+  <div class="thumb bcard-thumb{{ ' thumb-empty' if not p.data.cover }}">
+    {%- if p.data.cover %}<img src="{{ p.data.cover }}" alt="" width="640" height="400"{{ ' loading="lazy"' | safe if not featured }}>{% else %}<span aria-hidden="true">{{ (p.data.topic or p.data.title) | first }}</span>{% endif %}
+    {%- if p.data.topic %}<span class="scard-cat">{{ p.data.topic }}</span>{% endif %}
+  </div>
+  <div class="bcard-body">
+    <{{ level }} class="bcard-title">{{ p.data.title }}</{{ level }}>
+    {%- if p.data.summary %}<p class="bcard-sub">{{ p.data.summary }}</p>{% endif %}
+    <p class="bcard-meta">{% if p.data.published_on %}{{ p.data.published_on | niceDate }} · {% endif %}{{ p.data.readMinutes }} min read</p>
+  </div>
+</a>
+{% endmacro %}
     {%- if s.data.subtitle %}<p class="scard-sub">{{ s.data.subtitle }}</p>{% endif %}
   </div>
 </a>
