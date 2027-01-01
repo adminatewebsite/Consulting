@@ -23,7 +23,7 @@
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:image" content="{{ shareImage }}">
-<meta property="og:image:alt" content="{{ site.name }}: {{ site.tagline }}">
+<meta property="og:image:alt" content="{{ ogImageAlt or (site.name + ': ' + site.tagline) }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ title }}">
 <meta name="twitter:description" content="{{ description }}">
