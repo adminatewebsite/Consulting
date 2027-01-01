@@ -19,6 +19,7 @@
   </div>
 </a>
 {% endmacro %}
+
 {#- A client story thumbnail. "level" is the heading tag: h2 on the stories page, h3 under "More client stories". -#}
 {% macro storyCard(s, level = "h2", lazy = false) %}
 {%- set m = s.data.impact[0] if s.data.impact else null -%}
@@ -29,7 +30,12 @@
   </div>
   <div class="scard-body">
     <{{ level }} class="scard-title">{{ s.data.title }}</{{ level }}>
-    {#- A blog post card. "featured" makes it wide, with the picture beside the text. -#}
+    {%- if s.data.subtitle %}<p class="scard-sub">{{ s.data.subtitle }}</p>{% endif %}
+  </div>
+</a>
+{% endmacro %}
+
+{#- A blog post card. "featured" makes it wide, with the picture beside the text. -#}
 {% macro postCard(p, level = "h2", featured = false) %}
 <a class="bcard{{ ' is-featured' if featured }}" href="{{ p.url }}">
   <div class="thumb bcard-thumb{{ ' thumb-empty' if not p.data.cover }}">
@@ -40,10 +46,6 @@
     <{{ level }} class="bcard-title">{{ p.data.title }}</{{ level }}>
     {%- if p.data.summary %}<p class="bcard-sub">{{ p.data.summary }}</p>{% endif %}
     <p class="bcard-meta">{% if p.data.published_on %}{{ p.data.published_on | niceDate }} · {% endif %}{{ p.data.readMinutes }} min read</p>
-  </div>
-</a>
-{% endmacro %}
-    {%- if s.data.subtitle %}<p class="scard-sub">{{ s.data.subtitle }}</p>{% endif %}
   </div>
 </a>
 {% endmacro %}
